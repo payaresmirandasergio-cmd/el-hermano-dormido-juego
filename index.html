@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EL HERMANO DORMIDO: Los que el sueño tumba</title><style>
+body{margin:0;font-family:Arial,sans-serif;background:#0d0620;color:#fff;text-align:center}
+.wrap{max-width:560px;margin:auto;padding:14px}
+.cover{background:linear-gradient(160deg,#3b1470,#12062e);border:2px solid #7c3aed;border-radius:20px;padding:22px 10px}
+h1{color:#e9d5ff;margin:6px 0;font-size:30px} .sub{color:#c4b5fd}
+.tabs{display:flex;gap:10px;margin:14px 0} .tabs button{flex:1}
+button{background:#7c3aed;color:#fff;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:bold;cursor:pointer}
+button.off{background:#241145;color:#c4b5fd} .green{background:#a3e635;color:#111;width:100%}
+.scores{display:flex;gap:10px} .score{flex:1;background:#1b0f3d;border:1px solid #4c1d95;border-radius:16px;padding:14px;font-size:19px}
+.card{background:#1b0f3d;border:1px solid #4c1d95;border-radius:18px;padding:16px;margin:14px 0;text-align:left}
+#hand{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pcard{background:linear-gradient(160deg,#4c1d95,#1b0f3d);border:2px solid #a78bfa;border-radius:14px;width:76px;padding:12px 4px;cursor:pointer;text-align:center}
+.pcard:active{transform:scale(.93)} .hidden{display:none}
+a.btn{display:block;background:#ff9900;color:#111;text-decoration:none;border-radius:14px;padding:16px;font-size:20px;font-weight:bold;margin:10px 0;text-align:center}
+input,textarea,select{width:92%;padding:12px;border-radius:10px;border:0;margin:6px 0;font-size:16px}
+.cell{background:#241145;padding:9px 0;font-size:16px;border-radius:8px}
+#bell{position:fixed;top:10px;right:10px;border-radius:50%;width:52px;height:52px;padding:0}
+.star{font-size:34px;cursor:pointer;opacity:.35} .star.on{opacity:1}
+</style></head><body><button id="bell" onclick="toggle('notis')">🔔<span id="badge"></span></button>
+<div class="wrap">
+<div class="cover"><div style="font-size:64px">😴🃏</div><h1>EL HERMANO DORMIDO</h1>
+<div class="sub">Los que el sueño tumba · Juego de cartas<br>Humor sano cristiano · Sergio Payares Miranda</div></div>
+<div class="tabs"><button id="tabCards" onclick="showTab('cards')">🃏 Jugar cartas</button>
+<button id="tabSopa" class="off" onclick="showTab('sopa')">🔤 Sopa de letras</button></div>
+
+<div id="cards">
+<div class="scores"><div class="score">Tú<br><b id="you" style="font-size:34px">10</b> ☀️</div>
+<div class="score">Hermano<br><b id="foe" style="font-size:34px">10</b> ☀️</div></div>
+<p id="msg">Elige una carta de tu mano. Si llegas a 0, te tumbó el sueño 😴</p>
+<h3 style="text-align:left">Tu mano</h3><div id="hand"></div>
+<p><button class="green" onclick="deal()">🃏 Robar carta</button></p>
+<button class="off" style="width:100%" onclick="restart()">Terminar partida / Otra partida</button>
+<div id="end" class="hidden"><h2 id="result"></h2><p>📖 ¿Te gustó? Lee el libro EL HERMANO DORMIDO</p>
+<a class="btn" href="https://a.co/d/01tpMo1M">🛒 Comprar aquí en Amazon</a></div>
+<div class="card"><b>Cómo se juega:</b> roba cartas de Sueño 😴 y Despertar ☀️. Cartas especiales: ☕ Café salvador, 🎶 Alabanza a tope, 📖 Versículo, 🙏 Oración, 🔔 Llamaron tu nombre. Quien llega a 0 se duerme en pleno culto y pierde.</div>
+</div>
+
+<div id="sopa" class="hidden"><div class="card" style="text-align:center"><h3>🔤 Sopa de letras</h3>
+<p>Busca: <b>SUEÑO · CAFÉ · AMÉN · CULTO · BIBLIA</b><br>Están acostadas, paradas, en diagonal y al revés 👀</p>
+<div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:360px;margin:auto"><button type="button" class="cell" data-w="" onclick="tapSopa(this)">K</button><button type="button" class="cell" data-w="SUEÑO" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">E</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">M</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">U</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">C</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">R</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">D</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">L</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="SUEÑO" onclick="tapSopa(this)">U</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">Q</button><button type="button" class="cell" data-w="CAFÉ" onclick="tapSopa(this)">C</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">G</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">C</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">N</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">N</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">C</button><button type="button" class="cell" data-w="SUEÑO" onclick="tapSopa(this)">E</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">H</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">C</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">R</button><button type="button" class="cell" data-w="CAFÉ" onclick="tapSopa(this)">A</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">N</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">D</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">H</button><button type="button" class="cell" data-w="SUEÑO" onclick="tapSopa(this)">Ñ</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">U</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">U</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="CAFÉ" onclick="tapSopa(this)">F</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">M</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="SUEÑO" onclick="tapSopa(this)">O</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">H</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">R</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">E</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">J</button><button type="button" class="cell" data-w="CAFÉ" onclick="tapSopa(this)">É</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">N</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">E</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">R</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">D</button><button type="button" class="cell" data-w="CULTO" onclick="tapSopa(this)">C</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">J</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">R</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">V</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">F</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">D</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">U</button><button type="button" class="cell" data-w="CULTO" onclick="tapSopa(this)">U</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">G</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">L</button><button type="button" class="cell" data-w="AMÉN" onclick="tapSopa(this)">N</button><button type="button" class="cell" data-w="AMÉN" onclick="tapSopa(this)">É</button><button type="button" class="cell" data-w="AMÉN" onclick="tapSopa(this)">M</button><button type="button" class="cell" data-w="AMÉN" onclick="tapSopa(this)">A</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">D</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">R</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">W</button><button type="button" class="cell" data-w="CULTO" onclick="tapSopa(this)">L</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">C</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">T</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">G</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">P</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">V</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">R</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">N</button><button type="button" class="cell" data-w="CULTO" onclick="tapSopa(this)">T</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">Y</button><button type="button" class="cell" data-w="BIBLIA" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="BIBLIA" onclick="tapSopa(this)">I</button><button type="button" class="cell" data-w="BIBLIA" onclick="tapSopa(this)">B</button><button type="button" class="cell" data-w="BIBLIA" onclick="tapSopa(this)">L</button><button type="button" class="cell" data-w="BIBLIA" onclick="tapSopa(this)">I</button><button type="button" class="cell" data-w="BIBLIA" onclick="tapSopa(this)">A</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">K</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">O</button><button type="button" class="cell" data-w="CULTO" onclick="tapSopa(this)">O</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">S</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">O</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">L</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">J</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">H</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">Z</button><button type="button" class="cell" data-w="" onclick="tapSopa(this)">F</button></div>
+<p id="sopaMsg"></p><p id="found"></p>
+<button class="green" onclick="resetSopa()">🔄 Iniciar sopa de nuevo</button></div></div>
+
+<div id="notis" class="card hidden"><h3>🔔 Notificaciones</h3><div id="notiList">No tienes notificaciones nuevas 😴</div></div>
+
+<div class="card" style="text-align:center"><h3>¿Te gustó el juego?</h3>
+<button onclick="like()">❤️ Me gusta <span id="likes">0</span></button><br><span id="stars"></span><p id="avg"></p></div>
+
+<a class="btn" href="https://a.co/d/01tpMo1M">📖 Comprar el libro en Amazon</a>
+
+<div class="card" style="text-align:center"><h3>📣 ESPACIO PARA PATROCINADOR</h3><div id="sponsorBox">
+<p>¿Quieres anunciar tu negocio aquí?</p><p><b>Escríbeme en Facebook:<br>Biblia y un poco de humor</b><br>Sergio Payares Miranda</p></div></div>
+
+<div class="card"><button style="width:100%" onclick="toggle('tools')">🧰 Herramientas / Ajustes</button>
+<div id="tools" class="hidden">
+<p>Dificultad</p><select id="diff"><option value="1">Fácil</option><option value="2" selected>Normal</option><option value="3">Difícil</option></select>
+<label><input type="checkbox" id="vib" checked style="width:auto"> Vibración</label>
+<hr><h3>📣 Patrocinadores</h3>
+<button onclick="toggle('form')">Solicitar publicidad en el juego</button>
+<div id="form" class="hidden"><input id="biz" placeholder="Nombre del negocio">
+<input id="person" placeholder="Nombre de la persona"><textarea id="ad" placeholder="Qué quiere anunciar"></textarea>
+<p>🔒 No pongas tu número aquí. Mándame tus datos por mensaje privado a Facebook: <b>Biblia y un poco de humor</b>.</p>
+<button class="green" onclick="sendReq()">✈️ Enviar solicitud</button></div><div id="reqs"></div>
+</div></div>
+<p class="sub">Personajes ficticios de humor sano, con cariño, no burla. 🙏</p></div>
+<script>
+let you=10,foe=10,over=false,hand=[];
+const cards=[['😴','Sueño','Te cabeceó la cabeza en pleno culto',-2,0],['☀️','Despertar','¡Amén bien fuerte!',2,0],
+['☕','Café salvador','Un cafecito y reviviste',3,0],['🎶','Alabanza a tope','La alabanza despertó a todos',2,-1],
+['📖','Versículo','La Palabra te despertó',2,0],['🙏','Oración','Oraron por ti y abriste los ojos',3,0],
+['🔔','Tu nombre','¡Hermano! Y saltaste del susto',1,-2],['😴','Cabeceo experto','Cabeceo de campeonato',-3,0]];
+function toggle(id){document.getElementById(id).classList.toggle('hidden')}
+function showTab(t){document.getElementById('cards').classList.toggle('hidden',t!=='cards');
+document.getElementById('sopa').classList.toggle('hidden',t!=='sopa');
+document.getElementById('tabCards').className=t==='cards'?'':'off';
+document.getElementById('tabSopa').className=t==='sopa'?'':'off'}
+function deal(){hand=[0,1,2,3].map(()=>cards[Math.floor(Math.random()*cards.length)]);
+document.getElementById('hand').innerHTML=hand.map((c,i)=>'<div class="pcard" onclick="playCard('+i+')"><div style="font-size:38px">'+c[0]+'</div><small><b>'+c[1]+'</b></small><br><small>'+(c[3]>0?'Tú +'+c[3]:c[3]<0?'Tú '+c[3]:'')+(c[4]<0?' Rival '+c[4]:'')+'</small></div>').join('')}
+function update(){you=Math.max(0,Math.min(15,you));foe=Math.max(0,Math.min(15,foe));
+document.getElementById('you').textContent=you;document.getElementById('foe').textContent=foe}
+function checkEnd(){update();if((you<=0||foe<=0)&&!over){over=true;document.getElementById('end').classList.remove('hidden');
+document.getElementById('result').textContent=you>0?'🏆 ¡Ganaste! El otro hermano se durmió 😴':'😴 Te tumbó el sueño en pleno culto'}}
+function playCard(i){if(over)return;let c=hand[i];you+=c[3];foe+=c[4];
+document.getElementById('msg').innerHTML='<b>Jugaste: '+c[1]+'</b><br>'+c[2];
+if(document.getElementById('vib').checked&&navigator.vibrate)navigator.vibrate(80);checkEnd();
+setTimeout(()=>{if(over)return;let d=+document.getElementById('diff').value;let hit=Math.floor(Math.random()*d)+1;
+if(Math.random()<.55){you-=hit;document.getElementById('msg').innerHTML+='<br>😴 <b>El hermano te tiró Sueño -'+hit+'</b>'}
+else{foe-=1;document.getElementById('msg').innerHTML+='<br>🎶 <b>Sonó la alabanza, el hermano perdió 1</b>'}
+checkEnd();deal()},700)}
+function restart(){you=10;foe=10;over=false;update();document.getElementById('end').classList.add('hidden');
+document.getElementById('msg').textContent='Nueva partida. Elige una carta.';deal()}
+const sopaTotal={'SUEÑO':5,'CAFÉ':4,'AMÉN':4,'CULTO':5,'BIBLIA':6};
+function tapSopa(b){let w=b.dataset.w;
+if(!w){b.style.background='#e63946';document.getElementById('sopaMsg').textContent='❌ Esa letra no es de ninguna palabra';
+setTimeout(()=>b.style.background='',600);return}
+if(b.dataset.on){delete b.dataset.on;b.style.background=''}else{b.dataset.on=1;b.style.background='#a3e635';b.style.color='#111'}
+let cells=[...document.querySelectorAll('.cell')];
+let done=Object.keys(sopaTotal).filter(x=>cells.filter(y=>y.dataset.w===x&&y.dataset.on).length===sopaTotal[x]);
+document.getElementById('found').innerHTML=done.length?'✅ Encontradas: <b>'+done.join(' · ')+'</b> ('+done.length+'/5)':'';
+document.getElementById('sopaMsg').textContent=done.length===5?'🏆 ¡Completaste la sopa!':''}
+function resetSopa(){document.querySelectorAll('.cell').forEach(b=>{delete b.dataset.on;b.style.background='';b.style.color=''});
+document.getElementById('found').innerHTML='';document.getElementById('sopaMsg').textContent=''}
+let liked=false,likes=+localStorage.getItem('likes')||0,myStar=+localStorage.getItem('star')||0;
+function like(){liked=!liked;likes+=liked?1:-1;localStorage.setItem('likes',likes);renderLikes()}
+function rate(n){myStar=n;localStorage.setItem('star',n);renderLikes()}
+function renderLikes(){document.getElementById('likes').textContent=likes;
+document.getElementById('stars').innerHTML=[1,2,3,4,5].map(i=>'<span class="star '+(i<=myStar?'on':'')+'" onclick="rate('+i+')">⭐</span>').join('');
+document.getElementById('avg').textContent=myStar?'Tu calificación: '+myStar+' ⭐':''}
+let reqs=JSON.parse(localStorage.getItem('reqs')||'[]');
+function sendReq(){let b=document.getElementById('biz').value.trim();if(!b)return alert('Pon el nombre del negocio');
+reqs.push({b:b,a:document.getElementById('ad').value,st:'Pendiente'});saveReqs();
+alert('Solicitud enviada. Escríbeme por Facebook: Biblia y un poco de humor')}
+function setSt(i,st){reqs[i].st=st;saveReqs()}
+function saveReqs(){localStorage.setItem('reqs',JSON.stringify(reqs));renderReqs()}
+function renderReqs(){let pend=0,approved=null;
+document.getElementById('reqs').innerHTML=reqs.map((r,i)=>{if(r.st==='Pendiente')pend++;if(r.st==='Aprobado')approved=r;
+return '<div class="card"><b>'+r.b+'</b><br>'+r.a+'<br>Estado: '+r.st+(r.st==='Pendiente'?'<br><button onclick="setSt('+i+',\'Aprobado\')">✅ Aprobar</button> <button class="off" onclick="setSt('+i+',\'Rechazado\')">❌ Rechazar</button>':'')+'</div>'}).join('')||'<p>Sin solicitudes todavía.</p>';
+document.getElementById('badge').textContent=pend?' '+pend:'';
+document.getElementById('notiList').textContent=pend?'📣 Tienes '+pend+' solicitud(es) pendiente(s) en Herramientas.':'No tienes notificaciones nuevas 😴';
+if(approved)document.getElementById('sponsorBox').innerHTML='<p>📣 PATROCINADOR OFICIAL</p><h3>'+approved.b+'</h3><p>'+approved.a+'</p>'}
+deal();renderLikes();renderReqs();
+</script></body></html>
